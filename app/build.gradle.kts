@@ -13,8 +13,10 @@ android {
         applicationId = "de.inknote.app"
         minSdk = 29
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.4.0"
+        versionCode = 5
+        versionName = "0.4.1"
+        // Nur ARM (alle echten Android-Tablets/Handys): macht die APK deutlich kleiner
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     buildTypes {

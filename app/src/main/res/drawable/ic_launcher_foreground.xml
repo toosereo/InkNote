@@ -1,26 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Notizblatt mit geschwungener Tintenlinie -->
+<!-- Liniertes Blatt mit Handschrift-Linie und Füller -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FFF4F1EA"
-        android:pathData="M36,28h30l8,8v44a2,2 0,0 1,-2 2H36a2,2 0,0 1,-2 -2V30a2,2 0,0 1,2 -2z" />
+        android:fillColor="#2E000000"
+        android:pathData="M40.5,32.5h26a5,5 0,0 1,5 5v40a5,5 0,0 1,-5 5h-26a5,5 0,0 1,-5 -5v-40a5,5 0,0 1,5 -5z" />
     <path
-        android:fillColor="#FFD9D2C3"
-        android:pathData="M66,28v8h8z" />
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M39,30h26a5,5 0,0 1,5 5v40a5,5 0,0 1,-5 5h-26a5,5 0,0 1,-5 -5v-40a5,5 0,0 1,5 -5z" />
     <path
-        android:strokeColor="#FF1F3A5F"
-        android:strokeWidth="3.2"
+        android:strokeColor="#FFD3E2FB"
+        android:strokeWidth="1.6"
         android:strokeLineCap="round"
-        android:fillColor="#00000000"
-        android:pathData="M40,64c5,-10 9,-10 11,-3s6,7 9,-1 6,-8 9,-2" />
+        android:pathData="M40,42h24M40,50h24M40,58h24M40,74h24" />
     <path
-        android:strokeColor="#FFE07A3F"
-        android:strokeWidth="2.4"
+        android:strokeColor="#FF1F4FD6"
+        android:strokeWidth="2.6"
         android:strokeLineCap="round"
-        android:fillColor="#00000000"
-        android:pathData="M40,46h22M40,53h16" />
+        android:strokeLineJoin="round"
+        android:pathData="M40,66c3,-7 6,-7 7,-2s3,6 6,0s4,-6 6,3" />
+    <group
+        android:translateX="59"
+        android:translateY="67"
+        android:rotation="40">
+        <path
+            android:fillColor="#FFE6ECF5"
+            android:pathData="M0,0L-4.2,-10L4.2,-10Z" />
+        <path
+            android:strokeColor="#FF7A8699"
+            android:strokeWidth="0.9"
+            android:strokeLineCap="round"
+            android:pathData="M0,-2.5L0,-8" />
+        <path
+            android:fillColor="#FFFFB020"
+            android:pathData="M-4.6,-14h9.2v4h-9.2z" />
+        <path
+            android:fillColor="#FF0E1A33"
+            android:pathData="M-4.6,-14L-4.6,-31a4.6,4.6 0,0 1,9.2 0L4.6,-14Z" />
+        <path
+            android:fillColor="#59FFFFFF"
+            android:pathData="M2.2,-29a0.8,0.8 0,0 1,0.8 0.8v10.4a0.8,0.8 0,0 1,-1.6 0v-10.4a0.8,0.8 0,0 1,0.8 -0.8z" />
+    </group>
 </vector>
