@@ -63,6 +63,19 @@ try {
         Write-Host "Repository $login/$repoName (privat) angelegt" -ForegroundColor Green
     }
     $remote = "https://github.com/$login/$repoName.git"
+
+    # Sichtbarkeit: tools\visibility.txt mit "public" oder "private"
+    $visFile = Join-Path $tools 'visibility.txt'
+    if (Test-Path $visFile) {
+        $vis = (Get-Content $visFile -Raw).Trim().ToLower()
+        if ($vis -eq 'public' -or $vis -eq 'private') {
+            $vbody = @{ private = ($vis -eq 'private') } | ConvertTo-Json
+            $r = Invoke-RestMethod -Method Patch -Uri "https://api.github.com/repos/$login/$repoName" -Headers $h -Body $vbody -ContentType 'application/json'
+            Add-Content $log "Sichtbarkeit: private=$($r.private)"
+            Add-Content $status "VISIBILITY private=$($r.private)"
+            Write-Host "Repository ist jetzt $(if ($r.private) {'privat'} else {'öffentlich'})" -ForegroundColor Green
+        }
+    }
     Add-Content $status "REPO $login/$repoName"
 
     $cur = & $git remote get-url origin 2>$null
