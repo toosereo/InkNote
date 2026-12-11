@@ -41,7 +41,7 @@ try {
 
     # 4. Release anlegen oder aktualisieren
     $notesFile = Join-Path $proj 'docs\release-notes.md'
-    $notes = if (Test-Path $notesFile) { Get-Content $notesFile -Raw -Encoding UTF8 } else { "InkNote $ver" }
+    $notes = if (Test-Path $notesFile) { [IO.File]::ReadAllText($notesFile, [Text.Encoding]::UTF8) } else { "InkNote $ver" }
     $rel = $null
     try { $rel = Invoke-RestMethod -Uri "$api/releases/tags/$tag" -Headers $h } catch { $rel = $null }
     $body = @{ tag_name = $tag; target_commitish = 'main'; name = "InkNote $ver"; body = $notes; draft = $false; prerelease = $false } | ConvertTo-Json
