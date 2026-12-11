@@ -44,7 +44,7 @@ try {
     $notes = if (Test-Path $notesFile) { Get-Content $notesFile -Raw -Encoding UTF8 } else { "InkNote $ver" }
     $rel = $null
     try { $rel = Invoke-RestMethod -Uri "$api/releases/tags/$tag" -Headers $h } catch { $rel = $null }
-    $body = @{ tag_name = $tag; target_commitish = 'main'; name = "InkNote $ver"; body = $notes; draft = $false; prerelease = $false; make_latest = 'true' } | ConvertTo-Json
+    $body = @{ tag_name = $tag; target_commitish = 'main'; name = "InkNote $ver"; body = $notes; draft = $false; prerelease = $false } | ConvertTo-Json
     $bytes = [Text.Encoding]::UTF8.GetBytes($body)
     if ($rel) {
         $rel = Invoke-RestMethod -Method Patch -Uri "$api/releases/$($rel.id)" -Headers $h -Body $bytes -ContentType 'application/json; charset=utf-8'
@@ -68,5 +68,7 @@ try {
     Write-Host "Fertig: $($rel.html_url)" -ForegroundColor Green
 } catch {
     Add-Content $status "FAIL $($_.Exception.Message)"
+    if ($_.ErrorDetails -and $_.ErrorDetails.Message) { Add-Content $status "DETAIL $($_.ErrorDetails.Message)" }
+    Add-Content $status "AT $($_.InvocationInfo.ScriptLineNumber): $($_.InvocationInfo.Line.Trim())"
     Write-Host "FEHLER: $($_.Exception.Message)" -ForegroundColor Red
 }
