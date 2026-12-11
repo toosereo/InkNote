@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notizblatt mit geschwungener Tintenlinie -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFF4F1EA"
+        android:pathData="M36,28h30l8,8v44a2,2 0,0 1,-2 2H36a2,2 0,0 1,-2 -2V30a2,2 0,0 1,2 -2z" />
+    <path
+        android:fillColor="#FFD9D2C3"
+        android:pathData="M66,28v8h8z" />
+    <path
+        android:strokeColor="#FF1F3A5F"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M40,64c5,-10 9,-10 11,-3s6,7 9,-1 6,-8 9,-2" />
+    <path
+        android:strokeColor="#FFE07A3F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M40,46h22M40,53h16" />
+</vector>
